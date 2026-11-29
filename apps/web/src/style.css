@@ -1,3 +1,4 @@
+@import "tailwindcss";
 /* The reference prototype uses a deliberately plain, responsive layout. */
 body {
   margin: 0;

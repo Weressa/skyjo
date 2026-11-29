@@ -1,3 +1,4 @@
+import "./front/about.css";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { io, type Socket } from "socket.io-client";
 import {
@@ -6,6 +7,8 @@ import {
 } from "@ft/contracts";
 import { MatchView } from "./game/MatchView";
 import { fetchLobbyState, kickPlayer, LobbyApiError, register, startMatch } from "./lobby/api";
+import { Header } from "./front/components/Header";
+import { Footer } from "./front/components/Footer";
 
 //Browser storage holds the raw token, while PostgreSQL stores only its hash
 //Tabs in the same browser profile therefore represent the same guest
@@ -247,13 +250,14 @@ export function App() {
   }
 
   return (
-    <main className="page">
-      <h1>Skyjo</h1>
-      <nav>
-        <a href="/about">About the game</a>
-        <a href="/PrivacyPolicy">Privacy Policy</a>
-        <a href="/TermsOfUse">Terms of Use</a>
-      </nav>
+    <div className="flex min-h-screen flex-col">
+
+      <Header />
+    
+       <main className="page">
+        <h1 className="text-3xl font-bold text-purple-600">
+          Skyjo
+         </h1>
 
       <section>
         <h2>Lobby</h2>
@@ -302,6 +306,9 @@ export function App() {
         {(error || matchError) && <p role="alert" className="error">{error ?? matchError}</p>}
       </section>
       {identity && gameSnapshot && <MatchView snapshot={gameSnapshot} onCommand={onCommand} disabled={commandBusy || connection !== "joined"} />}
+
     </main>
+      <Footer />
+  </div>
   );
 }

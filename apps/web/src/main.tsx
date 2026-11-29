@@ -2,13 +2,13 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import "./style.css";
-import { AboutTheGame } from "./front/AboutTheGame";
-import { PrivacyPolicy } from "./front/PrivacyPolicy";
-import { TermsOfUse } from "./front/TermsOfUse";
+import { AboutTheGame } from "./front/pages/AboutTheGame";
+import { PrivacyPolicy } from "./front/pages/PrivacyPolicy";
+import { TermsOfUse } from "./front/pages/TermsOfUse";
 
 // New imports for language management
 import { LanguageProvider } from "./context/LanguageContext";
-import { LanguageSelector } from "./front/LanguageSelector";
+import { LanguageSelector } from "./front/components/LanguageSelector";
 
 
 //find root element in html file
@@ -50,7 +50,6 @@ createRoot(element).render(
     <StrictMode>
         <LanguageProvider>
             <header className="site-header">
-                <LanguageSelector />
             </header>
 
             {page}

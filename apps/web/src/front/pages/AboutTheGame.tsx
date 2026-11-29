@@ -1,6 +1,8 @@
-import "./about.css";
-import { useLanguage } from "../context/LanguageContext";
-import { LanguageSelector } from "./LanguageSelector";
+import "../about.css";
+import { useLanguage } from "../../context/LanguageContext";
+import { LanguageSelector } from "../components/LanguageSelector";
+import { Header } from "../components/Header";
+import { Footer } from "../components/Footer";
 
 export function AboutTheGame() {
     const { t } = useLanguage();
@@ -8,22 +10,7 @@ export function AboutTheGame() {
         <div className="about-page">
 
             {/* Navigation */}
-            <header className="about-navbar">
-                <a href="/" className="about-logo">🌼 SKYJO</a>
-
-                <nav>
-                    <a href="/">Home</a>
-                    <a href="/about" className="active">About</a>
-                </nav>
-                <div className="about-nav-right">
-                <LanguageSelector />
-
-                <a href="/" className="about-nav-button">
-                    Back to Lobby →
-                </a>
-                </div>
-            </header>
-
+            <Header />
             <main>
 
                 {/* Hero */}
@@ -197,20 +184,7 @@ export function AboutTheGame() {
                 </section>
 
             </main>
-
-            {/* Footer */}
-            <footer className="about-footer">
-                <p>🌼 SKYJO — Made with love and a little bit of luck.</p>
-
-                <div>
-                    <a href="./PrivacyPolicy">Privacy Policy</a>
-                    <a href="./TermsOfUse">Terms of Use</a>
-                    <a href="./about">About the game</a>
-                </div>
-
-                <small>© 2026 Skyjo Project — 42 School</small>
-            </footer>
-
+        <Footer />
         </div>
     );
 }

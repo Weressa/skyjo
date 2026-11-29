@@ -10,32 +10,50 @@ import {
 // Languages supported by our application
 export type Language = "en" | "fr" | "ar";
 
+// Text direction
+export type Direction = "ltr" | "rtl";
+
 // All translations
 const translations = {
     en: {
+        lang: "Language:",
+        rights: "All rights reserved.",
         lobby: "Lobby",
         about: "About the game",
         privacy: "Privacy Policy",
         terms: "Terms of Use",
         back: "Back to Lobby",
+        home: "Home",
+        board: "Leaderboard",
+        profile: "Profile",
     },
     fr: {
+        lang: "Langue:",
+        rights: "Tous droits réservés.",
         lobby: "Salon",
         about: "À propos du jeu",
         privacy: "Politique de confidentialité",
         terms: "Conditions d'utilisation",
         back: "Retour au salon",
+        home: "Accueil",
+        board: "Classement",
+        profile: "Profil",
     },
     ar: {
+        lang: "اللغة:",
+        rights: "جميع الحقوق محفوظة",
         lobby: "الردهة",
         about: "حول اللعبة",
         privacy: "سياسة الخصوصية",
         terms: "شروط الاستخدام",
         back: "العودة إلى الردهة",
+        home: "الرئيسية",
+        board: "لوحة المتصدرين",
+        profile: "الملف الشخصي",
     },
 };
 
-// Define what the context provides
+// Language context
 type LanguageContextType = {
     language: Language;
     setLanguage: (language: Language) => void;
@@ -43,6 +61,14 @@ type LanguageContextType = {
 };
 
 const LanguageContext = createContext<LanguageContextType | null>(null);
+
+// Direction context
+type DirectionContextType = {
+    direction: Direction;
+    setDirection: (direction: Direction) => void;
+};
+
+const DirectionContext = createContext<DirectionContextType | null>(null);
 
 // Provider shared by the whole application
 export function LanguageProvider({ children }: { children: ReactNode }) {
@@ -56,13 +82,26 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         return "en";
     });
 
-    // Save language and update page direction
+    const [direction, setDirection] = useState<Direction>(() => {
+        const saved = localStorage.getItem("skyjo-direction");
+
+        if (saved === "ltr" || saved === "rtl") {
+            return saved;
+        }
+
+        return "ltr";
+    });
+
+    // Save language and update the HTML language attribute
     useEffect(() => {
         localStorage.setItem("skyjo-language", language);
-
         document.documentElement.lang = language;
-        document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
     }, [language]);
+
+    // Save direction independently
+    useEffect(() => {
+        localStorage.setItem("skyjo-direction", direction);
+    }, [direction]);
 
     // Translation function
     function t(key: keyof typeof translations.en) {
@@ -71,7 +110,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
     return (
         <LanguageContext.Provider value={{ language, setLanguage, t }}>
-            {children}
+            <DirectionContext.Provider value={{ direction, setDirection }}>
+                {children}
+            </DirectionContext.Provider>
         </LanguageContext.Provider>
     );
 }
@@ -82,6 +123,17 @@ export function useLanguage() {
 
     if (!context) {
         throw new Error("useLanguage must be used inside LanguageProvider");
+    }
+
+    return context;
+}
+
+// Custom hook to access direction anywhere
+export function useDirection() {
+    const context = useContext(DirectionContext);
+
+    if (!context) {
+        throw new Error("useDirection must be used inside LanguageProvider");
     }
 
     return context;
