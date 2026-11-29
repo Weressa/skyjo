@@ -1,7 +1,9 @@
 
 import { LanguageSelector } from "./LanguageSelector";
+import { useLanguage } from "../../context/LanguageContext";
 
 export function Header() {
+  const { t } = useLanguage();
   return (
     <header className="w-full border-b border-gray-200 bg-white shadow-sm">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-4">
@@ -17,31 +19,30 @@ export function Header() {
         {/* Navigation */}
         <nav className="flex flex-wrap items-center gap-5">
           <a
+            href="/Home"
+            className="text-gray-700 transition hover:text-purple-700"
+          >
+            {t("home")}
+          </a>
+          <a
             href="/"
             className="text-gray-700 transition hover:text-purple-700"
           >
-            Home
+            {t("game")}
           </a>
 
           <a
-            href="/about"
+            href="/Leaderboard"
             className="text-gray-700 transition hover:text-purple-700"
           >
-            About
+            {t("board")}
           </a>
 
           <a
-            href="/leaderboard"
+            href="/Profile"
             className="text-gray-700 transition hover:text-purple-700"
           >
-            Leaderboard
-          </a>
-
-          <a
-            href="/profile"
-            className="text-gray-700 transition hover:text-purple-700"
-          >
-            Profile
+            {t("profile")}
           </a>
         </nav>
 

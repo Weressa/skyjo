@@ -2,9 +2,12 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import "./style.css";
-import { AboutTheGame } from "./front/pages/AboutTheGame";
+import { Home } from "./front/pages/Home";
 import { PrivacyPolicy } from "./front/pages/PrivacyPolicy";
 import { TermsOfUse } from "./front/pages/TermsOfUse";
+import { About } from "./front/pages/About";
+import { Leaderboard } from "./front/pages/Leaderboard";
+import { Profile } from "./front/pages/Profile";
 
 // New imports for language management
 import { LanguageProvider } from "./context/LanguageContext";
@@ -28,8 +31,12 @@ switch (currentPath) {
         page = <App />;
         break;
 
-    case "/about":
-        page = <AboutTheGame />;
+    case "/Home":
+        page = <Home />;
+        break;
+    
+    case "/About":
+        page = <About />;
         break;
 
     case "/PrivacyPolicy":
@@ -38,6 +45,14 @@ switch (currentPath) {
 
     case "/TermsOfUse":
         page = <TermsOfUse />;
+        break;
+
+    case "/Profile":
+        page = <Profile />;
+        break;
+
+    case "/Leaderboard":
+        page = <Leaderboard />;
         break;
 
     default:

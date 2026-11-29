@@ -6,52 +6,14 @@ import {
     useEffect,
     type ReactNode,
 } from "react";
-
-// Languages supported by our application
-export type Language = "en" | "fr" | "ar";
+import {
+    translations,
+    type Language,
+    type TranslationKey,
+} from "../context/translations"
 
 // Text direction
 export type Direction = "ltr" | "rtl";
-
-// All translations
-const translations = {
-    en: {
-        lang: "Language:",
-        rights: "All rights reserved.",
-        lobby: "Lobby",
-        about: "About the game",
-        privacy: "Privacy Policy",
-        terms: "Terms of Use",
-        back: "Back to Lobby",
-        home: "Home",
-        board: "Leaderboard",
-        profile: "Profile",
-    },
-    fr: {
-        lang: "Langue:",
-        rights: "Tous droits réservés.",
-        lobby: "Salon",
-        about: "À propos du jeu",
-        privacy: "Politique de confidentialité",
-        terms: "Conditions d'utilisation",
-        back: "Retour au salon",
-        home: "Accueil",
-        board: "Classement",
-        profile: "Profil",
-    },
-    ar: {
-        lang: "اللغة:",
-        rights: "جميع الحقوق محفوظة",
-        lobby: "الردهة",
-        about: "حول اللعبة",
-        privacy: "سياسة الخصوصية",
-        terms: "شروط الاستخدام",
-        back: "العودة إلى الردهة",
-        home: "الرئيسية",
-        board: "لوحة المتصدرين",
-        profile: "الملف الشخصي",
-    },
-};
 
 // Language context
 type LanguageContextType = {

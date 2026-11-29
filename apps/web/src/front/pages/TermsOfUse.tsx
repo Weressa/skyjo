@@ -1,64 +1,59 @@
 import "../about.css";
-import { useLanguage } from "../../context/LanguageContext";
+import { useLanguage, useDirection } from "../../context/LanguageContext";
 import { LanguageSelector } from "../components/LanguageSelector";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 
 export function TermsOfUse() {
+    const { t } = useLanguage();
+    const { direction } = useDirection();
+
     return (
         <div className="about-page">
-        <Header />
-            <main>
+            <Header />
 
-                {/* Hero */}
+            <main dir={direction}>
                 <section className="about-hero">
-                    <div className="hero-content">
+                    <div className="hero-content privacy-policy">
 
-                        <h1>
-                            <span>Skyjo</span>'s Terms Of Use
-                        </h1>
+                        <h1>{t("terms")}</h1>
+                        <p className="update-date">{t("update")}</p>
 
-                        <p>
+                        <h2>{t("ts1")}</h2>
+                        <p>{t("ts1p")}</p>
 
-                            Welcome to our online gaming platform Skyjo!
-                            These Terms of Service govern your access to and use of our website, including its features, games and online multiplayer services.
-                            By accessing or using the platform, you are agreeing to these Terms of Service. If you do not agree with these terms, you must not use the platform.                        
-                        </p>
+                        <h2>{t("ts2")}</h2>
+                        <p>{t("ts2p")}</p>
+
+                        <h2>{t("ts3")}</h2>
+                        <p>{t("ts3p")}</p>
+
+                        <h2>{t("ts4")}</h2>
+                        <p>{t("ts4p")}</p>
+
+                        <h2>{t("ts5")}</h2>
+                        <p>{t("ts5p")}</p>
+
+                        <h2>{t("ts6")}</h2>
+                        <p>{t("ts6p")}</p>
+
+                        <h2>{t("ts7")}</h2>
+                        <p>{t("ts7p")}</p>
+
+                        <h2>{t("ts8")}</h2>
+                        <p>{t("ts8p")}</p>
+
+                        <h2>{t("ts9")}</h2>
+                        <p>{t("ts9p")}</p>
+
+                        <h2>{t("ts10")}</h2>
+                        <p>{t("ts10p")}</p>
 
                     </div>
-
-                    <div className="hero-card">
-                        <div className="hero-flower">✿</div>
-
-                        <div className="mini-cards">
-                            <div className="mini-card pink">-2</div>
-                            <div className="mini-card yellow">5</div>
-                            <div className="mini-card blue">0</div>
-                            <div className="mini-card green">3</div>
-                        </div>
-
-                        <h2>Play. Think. Win!</h2>
-                        <p>The fun is in the cards!</p>
-                    </div>
                 </section>
-
-
-                {/* Call to action */}
-                <section className="about-cta">
-                    <span>🌸 🌼 🌸</span>
-                    <h2>Ready to play?</h2>
-                    <p>
-                        Gather your friends, shuffle the cards
-                        and let the fun begin!
-                    </p>
-
-                    <a href="/" className="about-button">
-                        Let's Play! →
-                    </a>
-                </section>
-
             </main>
-        <Footer />
+
+            <Footer />
         </div>
     );
 }

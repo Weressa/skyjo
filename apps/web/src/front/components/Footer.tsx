@@ -16,7 +16,7 @@ export function Footer()
         {/* Legal links */}
         <nav className="flex flex-wrap justify-center gap-5">
           <a
-            href="/about"
+            href="/About"
             className="text-sm text-gray-600 hover:text-purple-700 hover:underline"
           >
             {t("about")}

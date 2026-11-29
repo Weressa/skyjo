@@ -1,64 +1,58 @@
+
+import "./style.css";
 import "../about.css";
-import { useLanguage } from "../../context/LanguageContext";
-import { LanguageSelector } from "../components/LanguageSelector";
+
+import { useLanguage, useDirection } from "../../context/LanguageContext";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 
 export function PrivacyPolicy() {
     const { t } = useLanguage();
+    const { direction } = useDirection();
+
     return (
         <div className="about-page">
             <Header />
-            <main>
 
-                {/* Hero */}
+            <main dir={direction}>
                 <section className="about-hero">
-                    <div className="hero-content">
+                    <div className="hero-content privacy-policy">
 
-                        <h1>
-                            Privacy Policy
-                        </h1>
+                        <h1>{t("privacy")}</h1>
+                        <p className="update-date">{t("update")}</p>
+
+                        <h2>{t("pp1")}</h2>
+                        <p>{t("pp1p")}</p>
+
+                        <h2>{t("pp2")}</h2>
+
+                        <h3>{t("pp21")}</h3>
+                        <p>{t("pp21p")}</p>
+
+                        <h3>{t("pp22")}</h3>
+                        <p>{t("pp22p")}</p>
+
+                        <h2>{t("pp3")}</h2>
+                        <p>{t("pp3p")}</p>
+
+                        <h2>{t("pp4")}</h2>
+                        <p>{t("pp4p")}</p>
+
+                        <h2>{t("pp5")}</h2>
+                        <p>{t("pp5p")}</p>
+
+                        <h2>{t("pp6")}</h2>
+                        <p>{t("pp6p")}</p>
+
+                        <h2>{t("pp7")}</h2>
+                        <p>{t("pp7p")}</p>
+
                     </div>
-
                 </section>
-
-                {/* How to play */}
-                <section className="how-section" id="how-to-play">
-
-                    <div className="about-steps">
-
-                        <article className="about-step-card">
-                            <span className="step-number">01</span>
-                        <h2>About This  <span>Policy</span></h2>
-                            <p>
-                                Skyjo is an online card game developed as part of an educational 
-                                and evaluation project ft_transcendence by students at 42 Paris.
-                                The platform allows users to play the Skyjo card game online with other 
-                                users through their registered accounts.
-
-                                This Privacy Policy explains what information is collected 
-                                and processed by the web application, who can access it, 
-                                how long it is retained and what rights users have regarding their personal data.                            </p>
-                        </article>
-                        </div>
-                </section>
-
-                {/* Call to action */}
-                <section className="about-cta">
-                    <span>🌸 🌼 🌸</span>
-                    <h2>Ready to play?</h2>
-                    <p>
-                        Gather your friends, shuffle the cards
-                        and let the fun begin!
-                    </p>
-
-                    <a href="/" className="about-button">
-                        Let's Play! →
-                    </a>
-                </section>
-
             </main>
-        <Footer />
+
+            <Footer />
         </div>
     );
 }
+

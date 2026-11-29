@@ -1,17 +1,19 @@
 import "../about.css";
-import { useLanguage } from "../../context/LanguageContext";
+import { useLanguage, useDirection, } from "../../context/LanguageContext";
 import { LanguageSelector } from "../components/LanguageSelector";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 
-export function AboutTheGame() {
+export function Home() {
     const { t } = useLanguage();
+    const { direction } = useDirection();
+
     return (
         <div className="about-page">
 
             {/* Navigation */}
             <Header />
-            <main>
+            <main dir={direction}>
 
                 {/* Hero */}
                 <section className="about-hero">
