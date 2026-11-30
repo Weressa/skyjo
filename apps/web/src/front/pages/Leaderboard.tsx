@@ -10,8 +10,9 @@ export function Leaderboard() {
     const { direction } = useDirection();
 
     return (
-        <div className="about-page">
+        <div>
             <Header />
+            <div className="about-page" >
             <main dir={direction}>
                 <section className="about-hero">
                     <div className="hero-content privacy-policy">
@@ -20,6 +21,7 @@ export function Leaderboard() {
                     </div>
                 </section>
             </main>
+            </div>
             <Footer />
         </div>
     );

@@ -10,9 +10,9 @@ export function Profile() {
     const { direction } = useDirection();
 
     return (
-        <div className="about-page">
+        <div>
             <Header />
-            <main dir={direction}>
+            <main className="about-page" dir={direction}>
                 <section className="about-hero">
                     <div className="hero-content privacy-policy">
 
