@@ -20,6 +20,7 @@ export function Leaderboard() {
                     </div>
                 </section>
             </main>
+            <Footer />
         </div>
     );
 }

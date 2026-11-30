@@ -20,6 +20,7 @@ export function Profile() {
                     </div>
                 </section>
             </main>
+            <Footer />
         </div>
     );
 }

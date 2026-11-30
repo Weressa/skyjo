@@ -9,6 +9,7 @@ import { MatchView } from "./game/MatchView";
 import { fetchLobbyState, kickPlayer, LobbyApiError, register, startMatch } from "./lobby/api";
 import { Header } from "./front/components/Header";
 import { Footer } from "./front/components/Footer";
+import { useLanguage} from "./context/LanguageContext";
 
 //Browser storage holds the raw token, while PostgreSQL stores only its hash
 //Tabs in the same browser profile therefore represent the same guest
@@ -248,7 +249,7 @@ export function App() {
       setStarting(false);
     }
   }
-
+    const { t } = useLanguage();
   return (
     <div className="flex min-h-screen flex-col">
 
@@ -260,7 +261,7 @@ export function App() {
          </h1>
 
       <section>
-        <h2>Lobby</h2>
+        <h2>{t("lobby")}</h2>
         {!identity ? (
           <form onSubmit={(event) => { void onRegister(event); }}>
             <label htmlFor="username">Guest username</label>{" "}
@@ -308,7 +309,7 @@ export function App() {
       {identity && gameSnapshot && <MatchView snapshot={gameSnapshot} onCommand={onCommand} disabled={commandBusy || connection !== "joined"} />}
 
     </main>
-      <Footer />
+    <Footer />
   </div>
   );
 }
